@@ -1,0 +1,120 @@
+{
+  "case_id": "demo-minimal-run-01",
+  "status": "success",
+  "status_reason": "",
+  "language_pair": {"source": "en", "target": "zh"},
+  "coverage": {
+    "source_paragraphs": 6,
+    "translated_paragraphs": 5,
+    "missing": [],
+    "duplicated": [],
+    "joined_across_pages": 1,
+    "skipped": [
+      {"anchor": "p2c1¶2", "role": "reference", "reason": "未译（文献条目，按惯例保留原文；条目仍在 paragraphs 内，translation 留空）"}
+    ]
+  },
+  "terminology": [
+    {"term": "photocatalytic degradation", "final": "光催化降解", "first_at": "p1c1¶2", "unified": true},
+    {"term": "methylene blue (MB)", "final": "亚甲基蓝（MB）", "first_at": "p1c1¶2", "unified": true,
+     "note": "首现处展开缩写；后文统一用 MB"},
+    {"term": "N-doped TiO2", "final": "N 掺杂 TiO2", "first_at": "p1c1¶1", "unified": true},
+    {"term": "band gap", "final": "带隙", "first_at": "p1c2¶2", "unified": true},
+    {"term": "Kubelka-Munk function", "final": "Kubelka-Munk 函数", "first_at": "p1c2¶2", "unified": true,
+     "note": "方法名专名，保留原文不译"},
+    {"term": "apparent rate constant", "final": "表观速率常数", "first_at": "p1c2¶3+p2c1¶1", "unified": true,
+     "note": "回扫修正 1 处：另一段曾写'表观速率系数'，已统一"}
+  ],
+  "paragraphs": [
+    {
+      "id": "P0001",
+      "role": "heading",
+      "source_anchor": "p1c1¶1",
+      "source": "Visible-Light Photocatalytic Degradation of Methylene Blue over N-Doped TiO2",
+      "translation": "N 掺杂 TiO2 上亚甲基蓝的可见光光催化降解",
+      "basis": "term-locked+reordered：三个术语均按术语表（光催化降解/亚甲基蓝/N 掺杂 TiO2）；英文名词堆叠改中文'催化剂上+宾语+动作'语序，信息重心不变",
+      "terms_used": ["N-doped TiO2", "photocatalytic degradation", "methylene blue (MB)"],
+      "confidence": "high"
+    },
+    {
+      "id": "P0002",
+      "role": "body",
+      "source_anchor": "p1c1¶2",
+      "source": "The photocatalytic degradation of methylene blue (MB) was evaluated under visible-light irradiation (lambda > 420 nm). Each catalyst (50 mg) was dispersed in 100 mL of a 10 mg/L MB aqueous solution. The undoped sample did not degrade MB appreciably within 60 min, whereas the doped sample reached 92% degradation.",
+      "translation": "亚甲基蓝（MB）的光催化降解在可见光照射（lambda > 420 nm）条件下评价。各催化剂（50 mg）分散于 100 mL、10 mg/L 的亚甲基蓝水溶液中。未掺杂样品在 60 min 内未明显降解 MB，而掺杂样品降解率达到 92%。",
+      "basis": "term-locked+reordered：MB 首现展开为'亚甲基蓝（MB）'；英文被动转中文'在……条件下评价'；did not degrade … appreciably 的否定与弱化均保留（未明显降解）；whereas 保留对照；数值 50 mg / 100 mL / 10 mg/L / 60 min / 92% 与 lambda > 420 nm 逐字保留",
+      "terms_used": ["photocatalytic degradation", "methylene blue (MB)"],
+      "confidence": "high"
+    },
+    {
+      "id": "P0003",
+      "role": "body",
+      "source_anchor": "p1c2¶2",
+      "source": "The band gap was estimated from the Tauc plot using (F(R) h nu)^2 = A(h nu - Eg), where F(R) is the Kubelka-Munk function. The estimated band gap of the doped sample, 2.85 eV, is narrower than that of the undoped sample (3.15 eV).",
+      "translation": "带隙由 Tauc 图依据 (F(R) h nu)^2 = A(h nu - Eg) 估算，其中 F(R) 为 Kubelka-Munk 函数。掺杂样品的估算带隙为 2.85 eV，窄于未掺杂样品（3.15 eV）。",
+      "basis": "formula-kept+term-locked：公式原样保留（含 h nu 与 Eg 下标符号）；band gap 按术语表译'带隙'；Kubelka-Munk 专名保留；数值 2.85 eV / 3.15 eV 逐字保留；比较关系 narrower than 保留",
+      "terms_used": ["band gap", "Kubelka-Munk function"],
+      "confidence": "high"
+    },
+    {
+      "id": "P0004",
+      "role": "body",
+      "source_anchor": "p1c2¶3+p2c1¶1",
+      "source": "The apparent rate constant decreased from 0.021 to 0.004 min-1 when the initial dye concentration was raised from 10 to 50 mg/L.",
+      "translation": "当初始染料浓度由 10 mg/L 提高至 50 mg/L 时，表观速率常数由 0.021 降至 0.004 min-1。",
+      "basis": "joined-across+reordered：p1c2¶3 栏末句与 p2c1¶1 右栏首行为同一句，已合并为一段；英文后置 when 从句前置为中文条件状语；数值 0.021 / 0.004 / 10 / 50 与单位 min-1、mg/L 逐字保留",
+      "terms_used": ["apparent rate constant"],
+      "confidence": "high"
+    },
+    {
+      "id": "P0005",
+      "role": "caption",
+      "source_anchor": "p2c1¶1",
+      "source": "Fig. 1. (a) UV-Vis diffuse reflectance spectra of the samples. (b) Plots of (F(R) h nu)^2 versus h nu.",
+      "translation": "图 1. (a) 样品的 UV-Vis 漫反射光谱。(b) (F(R) h nu)^2 对 h nu 的作图。",
+      "basis": "caption-kept-number：标题文字译出，编号 Fig. 1 保留为图 1（编号不变）；UV-Vis 为方法名保留原文；子图标记 (a)(b) 与公式符号原样保留",
+      "terms_used": [],
+      "confidence": "high"
+    },
+    {
+      "id": "P0006",
+      "role": "reference",
+      "source_anchor": "p2c1¶2",
+      "source": "[1] A. Author, B. Author, Visible-light photocatalysis on doped oxides, J. Catal. 12 (2024) 101-110.",
+      "translation": "",
+      "basis": "literal：参考文献条目按惯例保留原文不译，仅登记条目以保证段落台账完整",
+      "terms_used": [],
+      "confidence": "high"
+    }
+  ],
+  "preserved_check": {
+    "numbers": "pass",
+    "units": "pass",
+    "formulas": "pass",
+    "citations": "pass",
+    "negation": "pass",
+    "quantifiers": "pass",
+    "hedges": "pass",
+    "figure_table_refs": "pass",
+    "relation": "pass"
+  },
+  "uncertainties": [
+    {
+      "location": "p1c1¶1",
+      "issue": "原文标题 'over N-Doped TiO2' 的 over 可解作'在……之上（催化剂）'或'相较于'；本段按催化剂解读",
+      "handling": "译为'N 掺杂 TiO2 上'，未改写为比较结构",
+      "needs_human": true
+    },
+    {
+      "location": "p1c1¶2",
+      "issue": "'lambda > 420 nm' 原文用 lambda 而非 λ 符号，是否保留原写法存在选择",
+      "handling": "照抄原文 lambda，未替换为 λ 符号（保持与 source 逐字对应）",
+      "needs_human": false
+    },
+    {
+      "location": "p1c2¶2",
+      "issue": "Eg 与 E_g 的写法在原文中不统一（本片段按 Eg），全文中可能存在两种写法",
+      "handling": "按片段实际写法保留 Eg，未擅自补下标；若全文另有 E_g，建议人工统一",
+      "needs_human": true
+    }
+  ]
+}
