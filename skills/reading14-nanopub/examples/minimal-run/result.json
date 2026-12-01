@@ -1,0 +1,275 @@
+{
+  "case_id": "demo-nanopub-minimal",
+  "status": "success",
+  "status_reason": "从合成论文的摘要/结果/讨论抽出 9 条断言、9 条证据；7 项质量检查全部执行，其中 2 处 fail 已修复并在 basis 留痕；光稳定性未评估，未抽断言，见 uncertainties。",
+  "_note": "本文件是**示意输出**（演示 result.json 的字段与写法）。输入为 examples/minimal-run/case.json 的合成论文，不代表任何正式评测案例结果。",
+  "document_type": "nanopublication",
+  "source": {
+    "paper_id": "10.0000/demo.nanopub.0001",
+    "title": "Nitrogen-doped TiO2 for visible-light photocatalytic dye degradation (synthetic demo)",
+    "authors": ["Demo A", "Demo B"],
+    "year": 2024,
+    "venue": "Demo Journal of Synthetic Catalysis",
+    "version": "preprint-v1",
+    "source_url": null,
+    "license": "CC0 (synthetic)",
+    "retrieved_from": "/input/case.json"
+  },
+  "assertions": [
+    {
+      "assertion_id": "A1",
+      "text": "The nitrogen-doped TiO2 sample degraded 92% of methylene blue within 60 min under visible light.",
+      "subject": "nitrogen-doped TiO2 sample",
+      "predicate": "decreases",
+      "object": "methylene blue concentration",
+      "qualifier": "92% within 60 min",
+      "conditions": ["visible light (lambda > 420 nm)", "50 mL of 10 mg/L methylene blue", "50 mg catalyst", "25 C"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E1"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A2",
+      "text": "The undoped TiO2 sample degraded 48% of methylene blue within 60 min under visible light.",
+      "subject": "undoped TiO2 sample",
+      "predicate": "decreases",
+      "object": "methylene blue concentration",
+      "qualifier": "48% within 60 min",
+      "conditions": ["visible light (lambda > 420 nm)", "50 mL of 10 mg/L methylene blue", "50 mg catalyst", "25 C"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E2"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A3",
+      "text": "The apparent first-order rate constant of the nitrogen-doped sample under visible light was 0.041 min-1.",
+      "subject": "nitrogen-doped sample",
+      "predicate": "other:has_rate_constant",
+      "object": "apparent first-order rate constant",
+      "qualifier": "0.041 min-1",
+      "conditions": ["visible light", "first-order kinetic model fit"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E3"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A4",
+      "text": "The nitrogen-doped sample had a 2.6-fold higher apparent rate constant than the undoped sample under visible light.",
+      "subject": "nitrogen-doped sample",
+      "predicate": "outperforms",
+      "object": "undoped sample",
+      "qualifier": "2.6-fold higher rate constant",
+      "conditions": ["visible light", "first-order kinetic model fit"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E4"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A5",
+      "text": "Nitrogen doping substantially improves the visible-light photocatalytic activity of TiO2 for methylene blue degradation.",
+      "subject": "nitrogen doping",
+      "predicate": "increases",
+      "object": "visible-light photocatalytic activity of TiO2",
+      "qualifier": "substantial improvement (92% vs 48% at 60 min)",
+      "conditions": ["visible light (lambda > 420 nm)", "methylene blue", "sol-gel prepared samples"],
+      "polarity": "positive",
+      "evidence_class": "inferred",
+      "evidence_ids": ["E5"],
+      "source_section": "abstract"
+    },
+    {
+      "assertion_id": "A6",
+      "text": "Under 365 nm UV irradiation, both the doped and undoped samples degraded more than 95% of the dye within 30 min.",
+      "subject": "doped and undoped TiO2 samples",
+      "predicate": "decreases",
+      "object": "methylene blue concentration",
+      "qualifier": ">95% within 30 min",
+      "conditions": ["365 nm UV irradiation", "30 min"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E6"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A7",
+      "text": "There was no statistically significant difference in UV-driven degradation between the doped and undoped samples.",
+      "subject": "doped vs undoped samples",
+      "predicate": "no_difference",
+      "object": "UV-driven degradation",
+      "qualifier": "p = 0.71",
+      "conditions": ["365 nm UV irradiation"],
+      "polarity": "negative",
+      "evidence_class": "direct",
+      "evidence_ids": ["E7"],
+      "source_section": "results"
+    },
+    {
+      "assertion_id": "A8",
+      "text": "XPS confirmed that nitrogen was incorporated substitutionally into the TiO2 lattice.",
+      "subject": "XPS analysis",
+      "predicate": "reports",
+      "object": "substitutional nitrogen incorporation into the TiO2 lattice",
+      "qualifier": "",
+      "conditions": ["sol-gel prepared nitrogen-doped TiO2"],
+      "polarity": "positive",
+      "evidence_class": "direct",
+      "evidence_ids": ["E8"],
+      "source_section": "discussion"
+    },
+    {
+      "assertion_id": "A9",
+      "text": "Substitutional nitrogen may introduce mid-gap states that extend TiO2 absorption into the visible range.",
+      "subject": "substitutional nitrogen",
+      "predicate": "other:may_introduce",
+      "object": "mid-gap states extending visible absorption",
+      "qualifier": "speculative (原文 we speculate / may)",
+      "conditions": ["nitrogen-doped anatase TiO2"],
+      "polarity": "positive",
+      "evidence_class": "inferred",
+      "evidence_ids": ["E9"],
+      "source_section": "discussion"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "snippet": "All tests used 50 mL of 10 mg/L methylene blue solution and 50 mg of catalyst under visible light (lambda > 420 nm) at 25 C. The doped sample reached 92% degradation within 60 min.",
+      "source_location": "§3.1 Results, sentences 1 and 2",
+      "char_span": null,
+      "supports_assertion_ids": ["A1"],
+      "language": "en",
+      "note": "第 1 句承载体系/剂量/光照/温度条件，第 2 句承载 92%/60 min 结果；两句缺一不可。"
+    },
+    {
+      "evidence_id": "E2",
+      "snippet": "All tests used 50 mL of 10 mg/L methylene blue solution and 50 mg of catalyst under visible light (lambda > 420 nm) at 25 C. The undoped sample reached 48% degradation within 60 min.",
+      "source_location": "§3.1 Results, sentences 1 and 3",
+      "char_span": null,
+      "supports_assertion_ids": ["A2"],
+      "language": "en",
+      "note": "条件句与结果句被拆开写，故需两句；未跨段。"
+    },
+    {
+      "evidence_id": "E3",
+      "snippet": "Fitting the data to a first-order model gave rate constants of 0.041 min-1 (doped) and 0.016 min-1 (undoped).",
+      "source_location": "§3.1 Results, sentence 4",
+      "char_span": null,
+      "supports_assertion_ids": ["A3"],
+      "language": "en",
+      "note": "同一句给出两个数值，A3 只取 doped 的 0.041 min-1。"
+    },
+    {
+      "evidence_id": "E4",
+      "snippet": "The apparent first-order rate constant of the doped sample was 0.041 min-1, 2.6 times that of the undoped sample.",
+      "source_location": "§Abstract, sentence 3",
+      "char_span": null,
+      "supports_assertion_ids": ["A4"],
+      "language": "en",
+      "note": "倍数关系在摘要中直接陈述，故 A4 判 direct。"
+    },
+    {
+      "evidence_id": "E5",
+      "snippet": "The doped sample degraded 92% of the dye within 60 min under visible light, whereas the undoped sample degraded only 48% in the same period, indicating that nitrogen doping substantially improves visible-light activity.",
+      "source_location": "§Abstract, sentence 2",
+      "char_span": null,
+      "supports_assertion_ids": ["A5"],
+      "language": "en",
+      "note": "原文以 indicating 引出作者归纳，属作者推断而非单次观测，故 A5 判 inferred。"
+    },
+    {
+      "evidence_id": "E6",
+      "snippet": "Under 365 nm UV irradiation, both samples degraded more than 95% of the dye within 30 min.",
+      "source_location": "§3.2 Results, sentence 1",
+      "char_span": null,
+      "supports_assertion_ids": ["A6"],
+      "language": "en",
+      "note": ""
+    },
+    {
+      "evidence_id": "E7",
+      "snippet": "Under 365 nm UV irradiation, both samples degraded more than 95% of the dye within 30 min, and the difference between them was not statistically significant (p = 0.71).",
+      "source_location": "§3.2 Results, sentence 1",
+      "char_span": null,
+      "supports_assertion_ids": ["A7"],
+      "language": "en",
+      "note": "阴性结论与 UV 条件同句，故片段须含 UV 条件。"
+    },
+    {
+      "evidence_id": "E8",
+      "snippet": "XPS confirmed that nitrogen was incorporated substitutionally into the TiO2 lattice.",
+      "source_location": "§4 Discussion, sentence 2",
+      "char_span": null,
+      "supports_assertion_ids": ["A8"],
+      "language": "en",
+      "note": ""
+    },
+    {
+      "evidence_id": "E9",
+      "snippet": "We speculate that the substitutional nitrogen introduces mid-gap states that extend absorption into the visible range.",
+      "source_location": "§4 Discussion, sentence 3",
+      "char_span": null,
+      "supports_assertion_ids": ["A9"],
+      "language": "en",
+      "note": "原文为 speculate + introduces（未加 may），但语义为推测；A9 文本已加 may 并把 predicate 记为 other:may_introduce，evidence_class 判 inferred。"
+    }
+  ],
+  "quality_report": {
+    "assertion_count": 9,
+    "evidence_count": 9,
+    "checks": [
+      {
+        "check": "atomicity",
+        "result": "fail",
+        "basis": "初稿 A5 含 `92% vs 48%` 与 `doping improves activity` 两个命题、A7 含 `>95%` 与 `no difference` 两个命题；已拆为 A1/A2/A5 与 A6/A7，现 9 条均为单一命题、无代词。",
+        "assertion_ids": ["A1", "A2", "A5", "A6", "A7"]
+      },
+      {
+        "check": "scope_preserved",
+        "result": "pass",
+        "basis": "A1/A2 保留 visible light、10 mg/L、50 mg、25 C；A6/A7 保留 365 nm UV；A5 限定 methylene blue 与 sol-gel 体系，未扩大到其他染料或体系。",
+        "assertion_ids": ["A1", "A2", "A5", "A6", "A7"]
+      },
+      {
+        "check": "evidence_sufficient",
+        "result": "pass",
+        "basis": "9 条断言的证据均同方向、同强度、同条件；A5 由摘要 indicating 句支撑并降为 inferred，未把作者归纳当单次观测。",
+        "assertion_ids": []
+      },
+      {
+        "check": "evidence_minimal",
+        "result": "fail",
+        "basis": "E1/E2 初稿整段引用 §3.1（含无关的拟合句），已截断为条件句+对应结果句两句；E7 初稿只取结果句丢失 UV 条件，已补回同句条件。",
+        "assertion_ids": ["A1", "A2", "A7"]
+      },
+      {
+        "check": "relation_correct",
+        "result": "fail",
+        "basis": "A5 初稿 predicate 写 causes（原文为 indicating + improves，属效果归纳非机制因果），已改为 increases；A9 保留其他谓词 other:may_introduce 并标 inferred，未升级为 causes。",
+        "assertion_ids": ["A5", "A9"]
+      },
+      {
+        "check": "subject_correct",
+        "result": "pass",
+        "basis": "全部断言主体为原文实际对象（样品、XPS 分析、substitutional nitrogen），无代词残留；原文无综述转述句，故无转述主体风险。",
+        "assertion_ids": []
+      },
+      {
+        "check": "provenance_complete",
+        "result": "pass",
+        "basis": "9 条断言均经 evidence_ids → source_location（§3.1/§3.2/§4/Abstract）→ source.paper_id 10.0000/demo.nanopub.0001 → authors/year/version 可回溯；char_span 因输入无全文偏移信息填 null，已在 source_location 给出可读定位。",
+        "assertion_ids": []
+      }
+    ],
+    "summary": "9 条断言 / 9 条证据；7 项检查：atomicity 1 轮 fail 已修、scope_preserved pass、evidence_sufficient pass、evidence_minimal 1 轮 fail 已修、relation_correct 1 轮 fail 已修、subject_correct pass、provenance_complete pass。剩余不确定 3 条见 uncertainties。"
+  },
+  "uncertainties": [
+    "原文在讨论段声明 `The long-term photostability of the doped sample was not evaluated in this work`，故未抽光稳定性断言；若任务要求覆盖该结论，只能抽「未评估光稳定性」这一元断言。",
+    "A9 原文为 `We speculate that ... introduces ...`（未加 may），断言文本加 `may` 以还原推测语气；若下游要求断言文本严格逐字对应原文，应改为 `other:speculates_introduces` 并保留原文措辞。",
+    "输入未提供字符偏移与 JATS 段落 ID，`char_span` 一律填 null，`source_location` 使用自建「§章节+句序」定位；正式案例若给 JATS ID，应改用 `JATS p-xxx`，不得把自建序号称作页码。",
+    "摘要与结果段的数值一致（92%、48%、60 min），未发现冲突；但 A3 的 0.041 min-1 在摘要与结果中各出现一次，本示例取结果段为证据，未做双证据绑定。"
+  ]
+}
