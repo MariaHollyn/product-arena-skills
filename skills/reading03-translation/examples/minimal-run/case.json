@@ -1,0 +1,49 @@
+{
+  "case_id": "demo-minimal-run-01",
+  "note": "构造的合成示例，仅用于说明输入格式与调用方式。非正式评测案例，材料为自拟的双栏论文片段，不含任何真实论文内容。",
+  "language_pair": {"source": "en", "target": "zh"},
+  "output_contract": {
+    "case_id": "string",
+    "status": "success|partial|unable",
+    "status_reason": "string",
+    "coverage": "object",
+    "terminology": "array",
+    "paragraphs": "array",
+    "preserved_check": "object",
+    "uncertainties": "array"
+  },
+  "paper": {
+    "format": "pdf",
+    "path": "/input/paper.pdf",
+    "note": "合成示例材料：2 页双栏，含 1 个图表标题与 1 处跨栏续接句。",
+    "fallback_text": [
+      {
+        "anchor": "p1c1¶1",
+        "role": "heading",
+        "text": "Visible-Light Photocatalytic Degradation of Methylene Blue over N-Doped TiO2"
+      },
+      {
+        "anchor": "p1c1¶2",
+        "role": "body",
+        "text": "The photocatalytic degradation of methylene blue (MB) was evaluated under visible-light irradiation (lambda > 420 nm). Each catalyst (50 mg) was dispersed in 100 mL of a 10 mg/L MB aqueous solution. The undoped sample did not degrade MB appreciably within 60 min, whereas the doped sample reached 92% degradation."
+      },
+      {
+        "anchor": "p1c2¶2",
+        "role": "body",
+        "text": "The band gap was estimated from the Tauc plot using (F(R) h nu)^2 = A(h nu - Eg), where F(R) is the Kubelka-Munk function. The estimated band gap of the doped sample, 2.85 eV, is narrower than that of the undoped sample (3.15 eV)."
+      },
+      {
+        "anchor": "p1c2¶3+p2c1¶1",
+        "role": "body",
+        "text": "The apparent rate constant decreased from 0.021 to 0.004 min-1 when the initial dye concentration was raised from 10 to 50 mg/L.",
+        "note": "跨栏续接：p1c2¶3 栏末句未完，p2c1¶1 右栏首行接续。"
+      },
+      {
+        "anchor": "p2c1¶1",
+        "role": "caption",
+        "text": "Fig. 1. (a) UV-Vis diffuse reflectance spectra of the samples. (b) Plots of (F(R) h nu)^2 versus h nu."
+      }
+    ]
+  },
+  "task_md_excerpt": "将全文译为中文，输出段落对齐双语稿，术语全篇统一，公式与引文编号保留，标注不确定处。"
+}
