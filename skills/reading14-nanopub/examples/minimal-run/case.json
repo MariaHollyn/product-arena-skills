@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-nanopub-minimal",
+  "task": "把所给论文的结论拆成可独立判真假的断言，每条绑定最小证据片段与来源位置，导出三段式结构。",
+  "output_contract": [
+    "case_id", "status", "status_reason", "document_type", "source",
+    "assertions", "evidence", "quality_report", "uncertainties"
+  ],
+  "_note": "本文件是**构造的合成论文**（非任何真实案例、非真实发表物），仅用于演示输入格式。",
+  "source": {
+    "paper_id": "10.0000/demo.nanopub.0001",
+    "title": "Nitrogen-doped TiO2 for visible-light photocatalytic dye degradation (synthetic demo)",
+    "authors": ["Demo A", "Demo B"],
+    "year": 2024,
+    "venue": "Demo Journal of Synthetic Catalysis",
+    "version": "preprint-v1",
+    "source_url": null,
+    "license": "CC0 (synthetic)"
+  },
+  "paper_text": "## Abstract\nNitrogen-doped TiO2 was prepared by a sol-gel route and tested for visible-light degradation of methylene blue. The doped sample degraded 92% of the dye within 60 min under visible light, whereas the undoped sample degraded only 48% in the same period, indicating that nitrogen doping substantially improves visible-light activity. The apparent first-order rate constant of the doped sample was 0.041 min-1, 2.6 times that of the undoped sample. No significant difference in degradation was observed between the two samples under UV irradiation (p = 0.71).\n\n## 3 Results\n### 3.1 Photocatalytic degradation\nAll tests used 50 mL of 10 mg/L methylene blue solution and 50 mg of catalyst under visible light (lambda > 420 nm) at 25 C. The doped sample reached 92% degradation within 60 min. The undoped sample reached 48% degradation within 60 min. Fitting the data to a first-order model gave rate constants of 0.041 min-1 (doped) and 0.016 min-1 (undoped).\n\n### 3.2 UV control experiment\nUnder 365 nm UV irradiation, both samples degraded more than 95% of the dye within 30 min, and the difference between them was not statistically significant (p = 0.71).\n\n## 4 Discussion\nThe improvement under visible light is consistent with the narrowing of the band gap previously reported for nitrogen-doped anatase. XPS confirmed that nitrogen was incorporated substitutionally into the TiO2 lattice. We speculate that the substitutional nitrogen introduces mid-gap states that extend absorption into the visible range. The long-term photostability of the doped sample was not evaluated in this work and remains to be established.",
+  "expected_focus": ["断言拆解", "证据绑定", "条件保留", "溯源链", "质量报告"]
+}
