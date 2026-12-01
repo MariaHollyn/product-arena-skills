@@ -1,0 +1,42 @@
+{
+  "skill": "literature-kg-builder",
+  "challenge_id": "product-arena-10-760d1a0b",
+  "entry": "SKILL.md",
+  "install_path": "/skills/weekly-skill/",
+  "files": [
+    "SKILL.md",
+    "examples/graph-examples.md",
+    "examples/minimal-run/case.json",
+    "examples/minimal-run/result.json",
+    "references/alias-resolution.md",
+    "references/entity-extraction.md",
+    "references/graph-query.md",
+    "references/relation-extraction.md",
+    "results/skill_manifest.json",
+    "src/selfcheck.py"
+  ],
+  "output_contract_keys": [
+    "case_id",
+    "status",
+    "status_reason",
+    "sources",
+    "nodes",
+    "edges",
+    "alias_record",
+    "queries",
+    "conflicts",
+    "undetermined_relations",
+    "uncertainties"
+  ],
+  "checks_run": [
+    "required_files_present",
+    "skill_md_frontmatter",
+    "output_contract_documented",
+    "example_passes_selfcheck"
+  ],
+  "notes": "src/reproduce.py verifies package integrity and runs the Skill's own structural checker over the shipped synthetic example. The Skill itself is a process specification executed by the agent at evaluation time; this script produces no case results and claims none.",
+  "limits": [
+    "No real case file is bundled: the fixed cases are supplied by the evaluation platform, so bundling one would be fabricating test data.",
+    "Passing this script proves internal consistency, not task accuracy."
+  ]
+}
