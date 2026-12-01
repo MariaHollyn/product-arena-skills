@@ -1,0 +1,46 @@
+{
+  "skill": "scientific-pdf-structure-parser",
+  "challenge_id": "product-arena-08-3027d350",
+  "entry": "SKILL.md",
+  "install_path": "/skills/weekly-skill/",
+  "files": [
+    "SKILL.md",
+    "references/reading-order.md",
+    "references/tables.md",
+    "references/structure.md",
+    "references/fidelity.md",
+    "src/selfcheck.py",
+    "examples/minimal-run/case.json",
+    "examples/minimal-run/result.json"
+  ],
+  "output_contract_keys": [
+    "case_id",
+    "status",
+    "status_reason",
+    "document",
+    "blocks",
+    "sections",
+    "tables",
+    "formulas",
+    "figures",
+    "references",
+    "running_headers_footers",
+    "reading_order",
+    "coverage",
+    "fidelity",
+    "uncertainties",
+    "ocr",
+    "change_log"
+  ],
+  "checks_run": [
+    "required_files_present",
+    "skill_md_frontmatter",
+    "output_contract_documented",
+    "example_passes_selfcheck"
+  ],
+  "notes": "src/reproduce.py verifies package integrity and runs the Skill's own structural checker over the shipped synthetic example. The Skill itself is a process specification executed by the agent at evaluation time; this script produces no parse results and claims none.",
+  "limits": [
+    "No real PDF is bundled: the fixed scientific cases are supplied by the evaluation platform, so bundling one would be fabricating test data.",
+    "Passing this script proves internal consistency, not parse accuracy."
+  ]
+}
