@@ -1,0 +1,58 @@
+{
+  "_note": "合成最小示例（示例，非真实案例，不是任何正式评测案例的答案）。所有内容均为自拟，用于演示输入接口形状。",
+  "case_id": "example-pdf-parse-minimal-001",
+  "task": "把 /input/material/minimal_two_column.pdf 解析成结构化结果，写入 /app/output/result.json，须含 blocks(含 page+region)、sections、tables、formulas、references、reading_order、fidelity、coverage。",
+  "language": "en",
+  "material": {
+    "pdf": "/input/material/minimal_two_column.pdf",
+    "pages": 3,
+    "note": "示例材料为自拟的 3 页双栏短论文，含 1 张跨页续表、2 个带编号公式、5 条参考文献"
+  },
+  "constraints": {
+    "output_path": "/app/output/result.json",
+    "must_include": [
+      "case_id", "status", "status_reason", "document", "blocks", "sections",
+      "tables", "formulas", "references", "running_headers_footers",
+      "reading_order", "coverage", "fidelity", "uncertainties"
+    ],
+    "region_format": "PDF points [x0,y0,x1,y1], x0<x1, y0<y1, page-local",
+    "page_numbering": "PDF page order, 1-based; printed labels recorded in page_label_map",
+    "verbatim": true,
+    "fabrication_policy": "unreadable parts must be flagged, never guessed"
+  },
+  "output_contract": {
+    "case_id": "string",
+    "status": "success|partial|unable",
+    "status_reason": "string",
+    "document": {
+      "title": "string", "authors": "list[string]", "affiliations": "list[string]",
+      "abstract": "string", "keywords": "list[string]", "doi": "string|null",
+      "year": "string|null", "venue": "string|null", "language": "string",
+      "pages_total": "int", "page_label_map": "list[object]",
+      "source": {"file": "string", "extractor": "string", "text_layer": "bool"}
+    },
+    "blocks": "list[object] with block_id,page,region,order,kind,text,(level),(section),(ref_id),(continued_from),(continued_to),evidence,confidence",
+    "sections": "list[object] with section_id,title,number,level,page_start,page_end,heading_block_id,parent_id",
+    "tables": "list[object] with table_id,page,region,label,caption,caption_block_id,format,html_or_markdown,rows,cols,header_rows,cells,continued_from,continued_to,parts,cell_confidence",
+    "formulas": "list[object] with formula_id,page,block_id,region,latex_or_plain,format,number,source_snippet,symbols_restored,confidence",
+    "figures": "list[object] with figure_id,page,label,caption,caption_block_id,image_region,text_in_figure",
+    "references": "list[object] with ref_id,index,page,block_id,text",
+    "running_headers_footers": "list[object] with page,position,text,kind",
+    "reading_order": {
+      "rule": "string",
+      "pages": "list[object] with page,columns,gutter_x,bands,spanning_block_ids,order_rule,exceptions",
+      "cross_page": "list[object] with from_page,to_page,relation,block_ids",
+      "notes": "string"
+    },
+    "coverage": {
+      "pages_total": "int", "pages_parsed": "int", "pages_unreadable": "list[int]",
+      "chars_in_source": "int", "chars_in_blocks": "int", "ratio": "float",
+      "blocks_total": "int", "tables_total": "int", "formulas_total": "int",
+      "references_total": "int"
+    },
+    "fidelity": "list[object] with page,block_ids,issue,evidence,handling,confidence",
+    "uncertainties": "list[object] with location,issue,handling,needs_human",
+    "ocr": "object with used,engine,languages,dpi,mean_conf",
+    "change_log": "list[string]"
+  }
+}
