@@ -1,0 +1,43 @@
+{
+  "case_id": "demo-minimal-run-06",
+  "note": "构造的合成示例，仅用于说明输入格式与调用方式。非正式评测案例，材料为自拟论文片段，不含任何真实论文内容。",
+  "language": "zh",
+  "output_contract": {
+    "case_id": "string",
+    "status": "success|partial|unable",
+    "status_reason": "string",
+    "language": "string",
+    "paper_card": "object",
+    "section_summaries": "array",
+    "knowledge_items": "array",
+    "verification_split": "object",
+    "uncertainties": "array",
+    "coverage": "object"
+  },
+  "paper": {
+    "format": "pdf",
+    "path": "/input/paper.pdf",
+    "note": "合成示例材料：9 页双栏，含 5 个有实质内容的章节、3 图 1 表。",
+    "fallback_text": [
+      {"anchor": "p1c1¶1", "role": "heading",
+       "text": "Visible-Light Photocatalytic Degradation of Methylene Blue over N-Doped TiO2"},
+      {"anchor": "p1c1¶2", "section_id": "S0", "role": "abstract",
+       "text": "N-doped TiO2 was prepared by a sol-gel route and tested for the visible-light degradation of methylene blue (MB). The doped sample reached 92% degradation within 60 min under lambda > 420 nm, whereas the undoped sample reached only 21%. The estimated band gap decreased from 3.15 eV to 2.85 eV upon doping. The apparent rate constant fell from 0.021 to 0.004 min-1 when the initial dye concentration was raised from 10 to 50 mg/L. This suggests that doping, rather than surface area, dominates the activity."},
+      {"anchor": "p2c1¶1", "section_id": "S1", "role": "body",
+       "text": "1. Introduction. Visible-light photocatalysis requires a narrowed band gap. Previous work on doped oxides reports conflicting roles of surface area and doping."},
+      {"anchor": "p3c1¶1", "section_id": "S2.1", "role": "body",
+       "text": "2.1 Sample preparation. N-doped TiO2 was synthesized by a sol-gel route with urea as the nitrogen source. Commercial P25 was used as the undoped reference."},
+      {"anchor": "p3c2¶1", "section_id": "S2.2", "role": "body",
+       "text": "2.2 Characterization. Powder XRD patterns were collected on a Cu K-alpha source. UV-Vis diffuse reflectance spectra were recorded from 200 to 800 nm."},
+      {"anchor": "p6c2¶1", "section_id": "S3.1", "role": "body",
+       "text": "3.1 Band gap analysis. The band gap was estimated from the Tauc plot. The estimated band gap of the doped sample, 2.85 eV, is narrower than that of the undoped sample (3.15 eV)."},
+      {"anchor": "p7c1¶2", "section_id": "S3.2", "role": "body",
+       "text": "3.2 Photocatalytic activity. In a typical run, 50 mg of catalyst was dispersed in 100 mL of a 10 mg/L MB solution and stirred in the dark for 30 min. Under lambda > 420 nm at 25 °C, the doped sample reached 92% degradation whereas the undoped sample reached only 21%. As the initial dye concentration was raised from 10 to 50 mg/L, the apparent rate constant decreased from 0.021 to 0.004 min-1."},
+      {"anchor": "p8c1¶1", "section_id": "S4", "role": "body",
+       "text": "4. Discussion. This suggests that doping, rather than surface area, dominates the activity. A limitation of this study is that long-term cycling stability was not examined; future work should also cover a wider pH range."},
+      {"anchor": "p9¶1", "section_id": "S5", "role": "body",
+       "text": "5. Conclusions. N doping narrows the band gap of TiO2 and substantially enhances visible-light MB degradation."}
+    ]
+  },
+  "task_md_excerpt": "按论文自身章节顺序产出结构化笔记：固定字段论文卡片、逐节摘要、带锚点与逐字引文的原子知识条目，并区分机器可验与人确认部分；标注不确定项与覆盖情况。"
+}
