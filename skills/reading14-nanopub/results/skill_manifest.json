@@ -1,0 +1,42 @@
+{
+  "skill": "nanopub-assertionizer",
+  "challenge_id": "product-arena-09-0e8befd4",
+  "challenge_title": "阅读14｜Nanopublication",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "install_path": "/skills/weekly-skill/",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "references/assertion-decomposition.md",
+    "references/evidence-binding.md",
+    "references/quality-checks.md",
+    "references/serialization.md",
+    "examples/assertion-examples.md",
+    "examples/minimal-run/case.json",
+    "examples/minimal-run/result.json",
+    "src/selfcheck.py",
+    "results/skill_manifest.json"
+  ],
+  "output_contract": [
+    "case_id", "status", "status_reason", "document_type", "source",
+    "assertions", "evidence", "quality_report", "uncertainties"
+  ],
+  "quality_checks": [
+    "atomicity", "scope_preserved", "evidence_sufficient", "evidence_minimal",
+    "relation_correct", "subject_correct", "provenance_complete"
+  ],
+  "runtime": {
+    "python": "3.9+",
+    "third_party_deps": [],
+    "network_required": false,
+    "script_role": "structural-selfcheck-only"
+  },
+  "selfcheck": {
+    "command": "python3 src/selfcheck.py /app/output/result.json --case /input/case.json",
+    "selftest_command": "python3 src/selfcheck.py --selftest",
+    "scope": "只验结构与契约（契约字段/枚举/双向引用/证据定位非空/7 项检查齐全），不生成断言或证据，不评价断言质量。"
+  },
+  "github_bonus": "not_claimed",
+  "note": "本 Skill 是流程规范：断言拆解与证据绑定由加载本 Skill 的 Agent 按 SKILL.md 与 references/ 规则逐条执行。示例目录为构造的合成论文与示意输出，非正式评测结果。未提供 GitHub 链接（提交方无公开仓库，不伪造）。"
+}
