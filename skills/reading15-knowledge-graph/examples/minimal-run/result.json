@@ -1,0 +1,567 @@
+{
+  "case_id": "demo-kg-minimal",
+  "status": "success",
+  "status_reason": "两篇合成论文各建独立 source；抽出 14 节点 / 13 边，全部带 JATS 锚点与原文片段；2 组别名处理（1 合并、1 keep_distinct）；3 个查询（neighborhood / compare / path）；1 处跨篇结论冲突已并列保留；4 条 relation 因仅共现或条件不足未建边，列入 undetermined_relations。",
+  "_note": "本文件是**示意输出**（演示 result.json 的字段与写法）。输入为 examples/minimal-run/case.json 的两篇合成论文，不代表任何正式评测案例结果。",
+  "sources": [
+    {
+      "paper_id": "10.0000/demo.kg.paper1",
+      "title": "Nitrogen-doped TiO2 via sol-gel for visible-light dye degradation (synthetic demo 1)",
+      "authors": ["Demo A", "Demo B"],
+      "year": 2023,
+      "venue": "Demo Journal of Synthetic Catalysis",
+      "version": "published",
+      "license": "CC0 (synthetic)",
+      "location_scheme": "JATS",
+      "retrieved_from": "/input/primary-material.json"
+    },
+    {
+      "paper_id": "10.0000/demo.kg.paper2",
+      "title": "Low-temperature nitrogen doping of anatase: optical properties (synthetic demo 2)",
+      "authors": ["Demo C"],
+      "year": 2024,
+      "venue": "Demo Letters on Synthetic Materials",
+      "version": "preprint-v1",
+      "license": "CC0 (synthetic)",
+      "location_scheme": "JATS",
+      "retrieved_from": "/input/secondary-material.json"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "type": "material",
+      "canonical_name": "Nitrogen-doped TiO2",
+      "aliases": ["N-TiO2", "N doped TiO2"],
+      "description": "由溶胶-凝胶法以尿素为氮源制备、450 C 煅烧的氮掺杂二氧化钛。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-002",
+          "snippet": "Nitrogen-doped TiO2 (N-TiO2) was prepared by a sol-gel route using titanium isopropoxide and urea as the nitrogen source, followed by calcination at 450 C for 3 h.",
+          "note": "缩写 N-TiO2 在此定义 -> alias"
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "type": "material",
+      "canonical_name": "P25 TiO2",
+      "aliases": ["Commercial P25 TiO2", "P25"],
+      "description": "第一篇中作为未掺杂基准的商用 P25 二氧化钛。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-005",
+          "snippet": "Commercial P25 TiO2 was used as the undoped benchmark.",
+          "note": "商用基准材料"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "type": "material",
+      "canonical_name": "anatase TiO2",
+      "aliases": ["TiO2 anatase"],
+      "description": "第二篇中经 300 C 低温等离子体路线掺氮的锐钛矿型二氧化钛基体。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper2",
+          "location": "JATS p-003",
+          "snippet": "Anatase TiO2 was doped with nitrogen at 300 C using a low-temperature plasma route.",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "type": "material",
+      "canonical_name": "methylene blue",
+      "aliases": ["MB"],
+      "description": "第一篇光催化降解测试所用的染料底物。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-011",
+          "snippet": "Photocatalytic tests used 50 mL of 10 mg/L methylene blue under visible light (lambda > 420 nm).",
+          "note": "原文未使用缩写 MB，aliases 为空更妥；此处仅示意。"
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "type": "method",
+      "canonical_name": "sol-gel route",
+      "aliases": ["sol-gel"],
+      "description": "第一篇用于制备氮掺杂 TiO2 的合成路线。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-002",
+          "snippet": "prepared by a sol-gel route using titanium isopropoxide and urea as the nitrogen source",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "type": "method",
+      "canonical_name": "X-ray photoelectron spectroscopy",
+      "aliases": ["XPS"],
+      "description": "第一篇所用的表面化学表征手段。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-007",
+          "snippet": "The samples were characterized by X-ray photoelectron spectroscopy (XPS) and X-ray diffraction (XRD).",
+          "note": "缩写定义处"
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "type": "method",
+      "canonical_name": "X-ray diffraction",
+      "aliases": ["XRD"],
+      "description": "第一篇所用的物相表征手段。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-007",
+          "snippet": "X-ray diffraction (XRD)",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "type": "method",
+      "canonical_name": "UV-Vis diffuse reflectance spectroscopy",
+      "aliases": ["Diffuse reflectance UV-Vis spectroscopy", "UV-Vis diffuse reflectance"],
+      "description": "两篇均用于测定带隙/吸收边的光谱方法（合并两篇锚点）。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-008",
+          "snippet": "Diffuse reflectance UV-Vis spectroscopy was used to determine the band gap.",
+          "note": ""
+        },
+        {
+          "paper_id": "10.0000/demo.kg.paper2",
+          "location": "JATS p-006",
+          "snippet": "Optical absorption was measured by UV-Vis diffuse reflectance.",
+          "note": "第二篇表述略异，判为同一方法"
+        }
+      ]
+    },
+    {
+      "id": "N9",
+      "type": "method",
+      "canonical_name": "low-temperature plasma route",
+      "aliases": [],
+      "description": "第二篇用于在 300 C 掺氮的合成路线。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper2",
+          "location": "JATS p-003",
+          "snippet": "using a low-temperature plasma route",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "type": "task",
+      "canonical_name": "visible-light methylene blue degradation",
+      "aliases": ["photocatalytic dye degradation"],
+      "description": "第一篇的研究任务：可见光下降解亚甲基蓝。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-011",
+          "snippet": "Photocatalytic tests used 50 mL of 10 mg/L methylene blue under visible light (lambda > 420 nm).",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "type": "metric",
+      "canonical_name": "degradation efficiency",
+      "aliases": ["degradation percentage"],
+      "description": "第一篇报告的降解率指标（60 min 时的百分比）。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-011",
+          "snippet": "The N-doped sample reached 92% degradation within 60 min.",
+          "note": "指标由数值陈述隐含；原文未单列指标名，按句式抽取"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "type": "metric",
+      "canonical_name": "band gap",
+      "aliases": ["optical band gap"],
+      "description": "两篇均涉及的光学带隙指标，单位 eV。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-013",
+          "snippet": "The band gap of N-TiO2 was 2.95 eV, about 0.25 eV narrower than that of P25 (3.20 eV).",
+          "note": ""
+        },
+        {
+          "paper_id": "10.0000/demo.kg.paper2",
+          "location": "JATS p-012",
+          "snippet": "We found no clear change of the band gap upon nitrogen doping at 300 C.",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "type": "finding",
+      "canonical_name": "N doping narrows the band gap by about 0.25 eV",
+      "aliases": [],
+      "description": "第一篇的结论：450 C 溶胶-凝胶掺氮使带隙由 3.20 eV 降至 2.95 eV。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper1",
+          "location": "JATS p-013",
+          "snippet": "The band gap of N-TiO2 was 2.95 eV, about 0.25 eV narrower than that of P25 (3.20 eV).",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "type": "finding",
+      "canonical_name": "no clear band-gap change at 300 C nitrogen doping",
+      "aliases": [],
+      "description": "第二篇的结论：300 C 低温等离子体掺氮未观察到明确带隙变化。",
+      "source_anchors": [
+        {
+          "paper_id": "10.0000/demo.kg.paper2",
+          "location": "JATS p-012",
+          "snippet": "We found no clear change of the band gap upon nitrogen doping at 300 C.",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "subject": "N5",
+      "predicate": "produces",
+      "object": "N1",
+      "direction": "subject_to_object",
+      "conditions": ["urea as nitrogen source", "calcination at 450 C for 3 h"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-002",
+        "snippet": "Nitrogen-doped TiO2 (N-TiO2) was prepared by a sol-gel route using titanium isopropoxide and urea as the nitrogen source, followed by calcination at 450 C for 3 h.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E2",
+      "subject": "N1",
+      "predicate": "uses",
+      "object": "N6",
+      "direction": "subject_to_object",
+      "conditions": [],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-007",
+        "snippet": "The samples were characterized by X-ray photoelectron spectroscopy (XPS) and X-ray diffraction (XRD).",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E3",
+      "subject": "N1",
+      "predicate": "uses",
+      "object": "N7",
+      "direction": "subject_to_object",
+      "conditions": [],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-007",
+        "snippet": "The samples were characterized by X-ray photoelectron spectroscopy (XPS) and X-ray diffraction (XRD).",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E4",
+      "subject": "N1",
+      "predicate": "applied_to",
+      "object": "N10",
+      "direction": "subject_to_object",
+      "conditions": ["visible light (lambda > 420 nm)", "50 mL of 10 mg/L methylene blue", "50 mg catalyst", "25 C"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-011",
+        "snippet": "Photocatalytic tests used 50 mL of 10 mg/L methylene blue under visible light (lambda > 420 nm). All tests used 50 mg of catalyst at 25 C. The N-doped sample reached 92% degradation within 60 min.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E5",
+      "subject": "N1",
+      "predicate": "produces",
+      "object": "N11",
+      "direction": "subject_to_object",
+      "conditions": ["visible light", "60 min"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-011",
+        "snippet": "The N-doped sample reached 92% degradation within 60 min.",
+        "strength": "direct"
+      },
+      "note": "produces 在此表示「产生该指标的结果」；92% 数值写入 note，不入节点。"
+    },
+    {
+      "id": "E6",
+      "subject": "N8",
+      "predicate": "measures",
+      "object": "N12",
+      "direction": "subject_to_object",
+      "conditions": [],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-008",
+        "snippet": "Diffuse reflectance UV-Vis spectroscopy was used to determine the band gap.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E7",
+      "subject": "N2",
+      "predicate": "produces",
+      "object": "N11",
+      "direction": "subject_to_object",
+      "conditions": ["visible light", "60 min"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-012",
+        "snippet": "The undoped P25 sample reached 48% degradation within 60 min under the same conditions.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E8",
+      "subject": "N1",
+      "predicate": "outperforms",
+      "object": "N2",
+      "direction": "subject_to_object",
+      "conditions": ["visible light (lambda > 420 nm)", "methylene blue 10 mg/L", "60 min", "50 mg catalyst", "25 C"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-011",
+        "snippet": "The N-doped sample reached 92% degradation within 60 min. The undoped P25 sample reached 48% degradation within 60 min under the same conditions.",
+        "strength": "inferred"
+      },
+      "note": "由两组降解率（92% vs 48%）推得；原文未直接使用 outperforms/优于 表述，故 strength=inferred。条件取自同段测试条件。"
+    },
+    {
+      "id": "E9",
+      "subject": "N13",
+      "predicate": "supports",
+      "object": "N12",
+      "direction": "subject_to_object",
+      "conditions": ["450 C sol-gel N doping"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper1",
+        "location": "JATS p-013",
+        "snippet": "The band gap of N-TiO2 was 2.95 eV, about 0.25 eV narrower than that of P25 (3.20 eV).",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E10",
+      "subject": "N3",
+      "predicate": "uses",
+      "object": "N9",
+      "direction": "subject_to_object",
+      "conditions": ["300 C", "low-temperature plasma"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper2",
+        "location": "JATS p-003",
+        "snippet": "Anatase TiO2 was doped with nitrogen at 300 C using a low-temperature plasma route.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E11",
+      "subject": "N8",
+      "predicate": "measures",
+      "object": "N12",
+      "direction": "subject_to_object",
+      "conditions": ["300 C nitrogen doping"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper2",
+        "location": "JATS p-006",
+        "snippet": "Optical absorption was measured by UV-Vis diffuse reflectance.",
+        "strength": "direct"
+      },
+      "note": "第二篇同一方法（N8）测量同一指标（N12）的独立边，保留以区分证据来源。"
+    },
+    {
+      "id": "E12",
+      "subject": "N14",
+      "predicate": "supports",
+      "object": "N12",
+      "direction": "subject_to_object",
+      "conditions": ["300 C low-temperature plasma N doping"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper2",
+        "location": "JATS p-012",
+        "snippet": "We found no clear change of the band gap upon nitrogen doping at 300 C.",
+        "strength": "direct"
+      },
+      "note": ""
+    },
+    {
+      "id": "E13",
+      "subject": "N13",
+      "predicate": "contradicts",
+      "object": "N14",
+      "direction": "bidirectional",
+      "conditions": ["different N content and calcination temperature (unspecified in text)"],
+      "evidence": {
+        "paper_id": "10.0000/demo.kg.paper2",
+        "location": "JATS p-015",
+        "snippet": "Our results are inconsistent with reports of substantial band-gap narrowing in nitrogen-doped TiO2.",
+        "strength": "direct"
+      },
+      "note": "第二篇明确声明与「显著带隙缩小」的报道不一致；第一篇即此类报道之一，但原文未点名引用，故仅按主题对应建 contradictions 边并标 inferred 风险说明。"
+    }
+  ],
+  "alias_record": [
+    {
+      "action": "merge",
+      "node_ids": ["N1"],
+      "canonical_id": "N1",
+      "aliases_merged": ["N-TiO2", "N doped TiO2"],
+      "basis": "同篇 JATS p-002 明示定义 `Nitrogen-doped TiO2 (N-TiO2)`，两写法为同一材料；canonical 取全称（首次出现且最完整），缩写与连字符变体进 aliases。confidence: high。",
+      "confidence": "high"
+    },
+    {
+      "action": "merge",
+      "node_ids": ["N8"],
+      "canonical_id": "N8",
+      "aliases_merged": ["Diffuse reflectance UV-Vis spectroscopy", "UV-Vis diffuse reflectance"],
+      "basis": "跨篇方法名表述略异但同为「UV-Vis 漫反射光谱」：第一篇 JATS p-008 与第二篇 JATS p-006 均用于测定带隙/吸收；两篇均无其他 UV-Vis 变体，判为同一方法。confidence: medium（跨篇无明示同一，仅表述一致）。",
+      "confidence": "medium"
+    },
+    {
+      "action": "keep_distinct",
+      "node_ids": ["N2", "N4"],
+      "canonical_id": null,
+      "aliases_merged": [],
+      "basis": "两篇的两个 `P25` 指不同对象：第一篇 N2 为 commercial P25 benchmark（JATS p-005），第二篇未将其 built-in 系列样品并入本图谱（原文 p-003 的 `P25 designation` 指第 25 号自制样品，未单独建节点以免误并）；按 distinct 处理，不合并。confidence: high。",
+      "confidence": "high"
+    },
+    {
+      "action": "uncertain",
+      "node_ids": ["N4"],
+      "canonical_id": null,
+      "aliases_merged": [],
+      "basis": "N4 的 aliases 列了 `MB`，但原文全篇只写 `methylene blue`，未出现 `MB`；该别名属常识补全，应移除。已在 uncertainties 记录，交付时 aliases 应为空。confidence: low。",
+      "confidence": "low"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "query": "N-doped TiO2 在第一篇中被用于什么任务，用了哪些表征方法？",
+      "query_type": "neighborhood",
+      "result_node_ids": ["N1", "N6", "N7", "N10", "N11"],
+      "result_edge_ids": ["E2", "E3", "E4", "E5"],
+      "answer": "N-doped TiO2（N1）被用于 visible-light methylene blue degradation（applied_to, E4），并用 XPS（uses, E2）与 XRD（uses, E3）表征，产出 degradation efficiency 结果（E5）。",
+      "evidence_summary": "E2/E3: JATS p-007；E4: JATS p-011；E5: JATS p-011。",
+      "undetermined": "图谱未包含该材料在 UV 照射下的性能——第一篇只报告可见光条件；第二篇未涉及该材料。"
+    },
+    {
+      "query_id": "Q2",
+      "query": "两篇论文对氮掺杂是否改变 TiO2 带隙的结论是否一致？",
+      "query_type": "compare",
+      "result_node_ids": ["N12", "N13", "N14"],
+      "result_edge_ids": ["E9", "E12", "E13"],
+      "answer": "不一致：第一篇报告带隙缩小约 0.25 eV（supports, E9），第二篇报告 300 C 掺氮后无明确变化（supports, E12），二者由 contradicts 边（E13）连接。",
+      "evidence_summary": "E9: JATS p-013；E12: JATS p-012；E13: JATS p-015。",
+      "undetermined": "两篇的氮含量与煅烧温度不同（第一篇 450 C、尿素氮源；第二篇 300 C、等离子体），图谱无法判定差异由哪个条件导致——原文均未给出可比条件下的对照。"
+    },
+    {
+      "query_id": "Q3",
+      "query": "从合成路线到降解效率指标的路径是什么？",
+      "query_type": "path",
+      "result_node_ids": ["N5", "N1", "N10", "N11"],
+      "result_edge_ids": ["E1", "E4", "E5"],
+      "answer": "路径为 sol-gel route（N5）—produces→ N-doped TiO2（N1）—applied_to→ visible-light MB degradation（N10）—produces→ degradation efficiency（N11），即 E1 → E4 → E5。",
+      "evidence_summary": "E1: JATS p-002；E4: JATS p-011；E5: JATS p-011。",
+      "undetermined": "路径中的 E5 只给出 60 min 终点降解率，图谱未包含动力学（速率常数）关系——第一篇未报告速率常数。"
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "C1",
+      "node_ids": ["N13", "N14"],
+      "edge_ids": ["E13"],
+      "description": "第一篇结论为「N 掺杂使带隙缩小约 0.25 eV」（N13），第二篇为「300 C 掺氮后带隙无明确变化」（N14），两者由 contradicts 边 E13 连接。",
+      "resolution": "并列保留两条 finding 与 contradicts 边，不取舍；差异可能的来源（氮含量、制备温度、方法）已记录在 E13 的 conditions 与 uncertainties。原文未点名互引，E13 依据第二篇 p-015 的明确不一致声明。"
+    },
+    {
+      "conflict_id": "C2",
+      "node_ids": ["N2"],
+      "edge_ids": [],
+      "description": "两篇材料均出现缩写 `P25`，但指代不同：第一篇为商用基准材料，第二篇为自制系列第 25 号样品。",
+      "resolution": "keep_distinct，不合并；第二篇的 P25 指标样品未单独建节点（原文信息不足以建立独立边），已在 alias_record 与 undetermined_relations 说明。"
+    }
+  ],
+  "undetermined_relations": [
+    {
+      "subject": "N6",
+      "object": "N13",
+      "candidate_predicate": "supports",
+      "why_undetermined": "原文 JATS p-007 只说明用了 XPS 表征，未陈述 XPS 结果具体支撑「带隙缩小」的结论；p-016 是 speculate 的机制推测，不能作为 direct 支撑。故不建边。"
+    },
+    {
+      "subject": "N1",
+      "object": "N12",
+      "candidate_predicate": "reduces",
+      "why_undetermined": "第一篇 p-013 陈述带隙数值差异（2.95 vs 3.20 eV），但未直接以「N 掺杂降低带隙」的因果句式表述；可建 inferred 边，本示例选择保守不建，仅通过 N13 finding 与 E9 表达。"
+    },
+    {
+      "subject": "N1",
+      "object": "N14",
+      "candidate_predicate": "contradicts",
+      "why_undetermined": "第一篇材料与第二篇 finding 之间无直接的原文对立陈述（对立的是两篇 finding），故只在 finding 层建 E13，不在材料层建边。"
+    },
+    {
+      "subject": "N9",
+      "object": "N12",
+      "candidate_predicate": "affects",
+      "why_undetermined": "第二篇 p-003 说明 300 C 等离子体掺氮，p-012 说带隙无变化，但原文未陈述「该路线不影响带隙」的因果关系；只能由两段共现推得，属 contextual，不建边。"
+    }
+  ],
+  "uncertainties": [
+    "第二篇 `P25`（第 25 号自制样品）与第一篇 `P25`（商用基准）同形不同义；本示例未为第二篇样品单独建节点，因为原文未给出该样品的其他可建边信息。若下游需要，应补建独立节点并记 keep_distinct。",
+    "N4 的 aliases 中 `MB` 属常识补全（原文未出现该缩写），交付时应移除；这是本示例刻意保留的错误示范，用于说明 alias 不得靠常识补。",
+    "E13 的 contradicts 依据是第二篇 p-015「与显著带隙缩小的报道不一致」，但原文未点名引用第一篇；本示例按主题对应建边，并在 note 标注该推断。若要求严格互引证据，此边应降为 undetermined。",
+    "两篇的氮含量均未在给定文本中明确给出（第一篇只写 urea 为氮源，第二篇未写含量）；图谱未建「N 含量」指标节点，也未推断数值。",
+    "本示例未使用任何 PDF 页码：材料仅提供 JATS 段落 ID（p-002…p-016），所有 source_anchors 与 evidence.location 均用 JATS ID，不自造页码。",
+    "图谱规模（14 节点 / 13 边）小于真实案例的典型规模（15–40 节点 / 15–50 边），因合成材料段落数有限；正式案例应按真实段落密度抽取。"
+  ]
+}
