@@ -1,0 +1,41 @@
+{
+  "skill": "structured-paper-notes",
+  "challenge_id": "product-arena-06-6d8cf72b",
+  "entry": "SKILL.md",
+  "install_path": "/skills/weekly-skill/",
+  "files": [
+    "SKILL.md",
+    "examples/minimal-run/case.json",
+    "examples/minimal-run/result.json",
+    "examples/note-examples.md",
+    "references/anchoring-map.md",
+    "references/paper-card.md",
+    "references/section-map.md",
+    "references/verification-split.md",
+    "results/skill_manifest.json",
+    "src/selfcheck.py"
+  ],
+  "output_contract_keys": [
+    "case_id",
+    "status",
+    "status_reason",
+    "language",
+    "paper_card",
+    "section_summaries",
+    "knowledge_items",
+    "verification_split",
+    "uncertainties",
+    "coverage"
+  ],
+  "checks_run": [
+    "required_files_present",
+    "skill_md_frontmatter",
+    "output_contract_documented",
+    "example_passes_selfcheck"
+  ],
+  "notes": "src/reproduce.py verifies package integrity and runs the Skill's own structural checker over the shipped synthetic example. The Skill itself is a process specification executed by the agent at evaluation time; this script produces no case results and claims none.",
+  "limits": [
+    "No real case file is bundled: the fixed cases are supplied by the evaluation platform, so bundling one would be fabricating test data.",
+    "Passing this script proves internal consistency, not task accuracy."
+  ]
+}
