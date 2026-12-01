@@ -1,0 +1,50 @@
+{
+  "case_id": "demo-kg-minimal",
+  "task": "从两篇合成论文构建文献知识图谱：实体、带证据的类型化关系、别名对齐，并给出至少 3 个真实查询及结果子图。",
+  "output_contract": [
+    "case_id", "status", "status_reason", "sources", "nodes", "edges",
+    "alias_record", "queries", "conflicts", "undetermined_relations",
+    "uncertainties"
+  ],
+  "_note": "本文件是**构造的合成材料**（两篇非真实论文，仅格式与结构示意），非任何真实案例。",
+  "corpus_manifest": {
+    "root_paper_id": "10.0000/demo.kg.paper1",
+    "note": "根 DOI/title/authors 属于第一篇（primary），不得套用到 second 篇。",
+    "license": "CC0 (synthetic)"
+  },
+  "primary_material": {
+    "paper_id": "10.0000/demo.kg.paper1",
+    "title": "Nitrogen-doped TiO2 via sol-gel for visible-light dye degradation (synthetic demo 1)",
+    "authors": ["Demo A", "Demo B"],
+    "year": 2023,
+    "venue": "Demo Journal of Synthetic Catalysis",
+    "version": "published",
+    "location_scheme": "JATS",
+    "text": {
+      "p-002": "Nitrogen-doped TiO2 (N-TiO2) was prepared by a sol-gel route using titanium isopropoxide and urea as the nitrogen source, followed by calcination at 450 C for 3 h.",
+      "p-005": "Commercial P25 TiO2 was used as the undoped benchmark.",
+      "p-007": "The samples were characterized by X-ray photoelectron spectroscopy (XPS) and X-ray diffraction (XRD).",
+      "p-008": "Diffuse reflectance UV-Vis spectroscopy was used to determine the band gap.",
+      "p-011": "Photocatalytic tests used 50 mL of 10 mg/L methylene blue under visible light (lambda > 420 nm). All tests used 50 mg of catalyst at 25 C. The N-doped sample reached 92% degradation within 60 min.",
+      "p-012": "The undoped P25 sample reached 48% degradation within 60 min under the same conditions.",
+      "p-013": "The band gap of N-TiO2 was 2.95 eV, about 0.25 eV narrower than that of P25 (3.20 eV).",
+      "p-016": "We speculate that substitutional nitrogen introduces mid-gap states extending absorption into the visible range."
+    }
+  },
+  "secondary_material": {
+    "paper_id": "10.0000/demo.kg.paper2",
+    "title": "Low-temperature nitrogen doping of anatase: optical properties (synthetic demo 2)",
+    "authors": ["Demo C"],
+    "year": 2024,
+    "venue": "Demo Letters on Synthetic Materials",
+    "version": "preprint-v1",
+    "location_scheme": "JATS",
+    "text": {
+      "p-003": "Anatase TiO2 was doped with nitrogen at 300 C using a low-temperature plasma route (sample series P25 designation retained for the 25th specimen).",
+      "p-006": "Optical absorption was measured by UV-Vis diffuse reflectance.",
+      "p-009": "The 25th specimen (P25 in our series) showed no measurable shift of the absorption edge.",
+      "p-012": "We found no clear change of the band gap upon nitrogen doping at 300 C.",
+      "p-015": "Our results are inconsistent with reports of substantial band-gap narrowing in nitrogen-doped TiO2."
+    }
+  }
+}
