@@ -1,0 +1,305 @@
+{
+  "case_id": "demo-minimal-run-06",
+  "status": "success",
+  "status_reason": "",
+  "language": "zh",
+  "paper_card": {
+    "title": "Visible-Light Photocatalytic Degradation of Methylene Blue over N-Doped TiO2",
+    "authors": ["A. Author", "B. Author"],
+    "year": null,
+    "venue": null,
+    "research_question": "考察 N 掺杂 TiO2 在可见光（lambda > 420 nm）下对亚甲基蓝的降解活性，并检验掺杂是否相较比表面积主导该活性。",
+    "data": {
+      "source": "实验室合成（溶胶-凝胶法，尿素为氮源）与商业 P25 对照",
+      "n": "2 类样品（掺杂/未掺杂），动力学数据点覆盖 5 个浓度水平",
+      "range": "染料初始浓度 10–50 mg/L；反射光谱 200–800 nm",
+      "type": "XRD 图谱、UV-Vis 漫反射光谱、降解动力学数据"
+    },
+    "method": {
+      "name": "可见光光催化降解实验 + XRD / UV-Vis 表征",
+      "conditions": [
+        "catalyst 50 mg",
+        "MB 100 mL at 10 mg/L（浓度范围 10–50 mg/L）",
+        "lambda > 420 nm",
+        "25 °C",
+        "dark stirring 30 min",
+        "XRD: Cu K-alpha source",
+        "UV-Vis: 200–800 nm"
+      ]
+    },
+    "main_findings": [
+      "N 掺杂样品在可见光 60 min 内降解 92% 的 MB，未掺杂样品仅 21%。",
+      "掺杂样品带隙 2.85 eV，窄于未掺杂样品的 3.15 eV。",
+      "初始染料浓度由 10 升至 50 mg/L 时，表观速率常数由 0.021 降至 0.004 min-1。"
+    ],
+    "contribution": "作者声称掺杂（而非比表面积）主导可见光活性。",
+    "limitations": [
+      {"text": "作者指出未考察长期循环稳定性，并建议后续覆盖更宽 pH 范围。",
+       "provenance": "author_stated", "anchor": "p8c1¶1"},
+      {"text": "仅报告两组样品（掺杂/未掺杂），未设不同掺杂量梯度，难以分离掺杂量与比表面积的独立作用。",
+       "provenance": "inferred", "anchor": "p3c1¶1"}
+    ],
+    "keywords": []
+  },
+  "section_summaries": [
+    {
+      "section_id": "S0",
+      "title": "Abstract",
+      "title_translated": "摘要",
+      "anchor": "p1c1¶2",
+      "order": 1,
+      "summary": "摘要概述了 N 掺杂 TiO2 的制备与可见光降解 MB 的测试结果：掺杂样品 60 min 内降解 92%，未掺杂仅 21%；带隙由 3.15 eV 降至 2.85 eV；初始浓度由 10 升至 50 mg/L 时表观速率常数由 0.021 降至 0.004 min-1。摘要据此提出掺杂（而非比表面积）主导活性的判断。",
+      "key_elements": ["question", "result", "interpretation"],
+      "figures_tables": [],
+      "key_figures": [
+        {"value": "92%", "condition": "60 min, lambda > 420 nm"},
+        {"value": "2.85 eV", "condition": "掺杂样品带隙"},
+        {"value": "0.021 → 0.004 min-1", "condition": "10 → 50 mg/L"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S1",
+      "title": "1. Introduction",
+      "title_translated": "1. 引言",
+      "anchor": "p2c1¶1",
+      "order": 2,
+      "summary": "引言确立研究前提：可见光光催化需要窄带隙，而既有掺杂氧化物研究对「比表面积」与「掺杂」两者作用的报道相互冲突。该冲突为后文「掺杂主导活性」的检验提供了问题来源。",
+      "key_elements": ["question", "comparison"],
+      "figures_tables": [],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S2.1",
+      "title": "2.1 Sample preparation",
+      "title_translated": "2.1 样品制备",
+      "anchor": "p3c1¶1",
+      "order": 3,
+      "summary": "本节说明样品来源与制备路线：N 掺杂 TiO2 采用溶胶-凝胶法、以尿素为氮源合成，未掺杂对照使用商业 P25。样品的可复现性依赖这两个来源信息。",
+      "key_elements": ["method", "data"],
+      "figures_tables": [],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S2.2",
+      "title": "2.2 Characterization",
+      "title_translated": "2.2 表征",
+      "anchor": "p3c2¶1",
+      "order": 4,
+      "summary": "本节给出表征方法：粉末 XRD 使用 Cu K-alpha 源，UV-Vis 漫反射光谱记录范围 200–800 nm。这些方法为 S3.1 的带隙估算提供数据基础。",
+      "key_elements": ["method"],
+      "figures_tables": ["Fig. 1", "Fig. 2"],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S3.1",
+      "title": "3.1 Band gap analysis",
+      "title_translated": "3.1 带隙分析",
+      "anchor": "p6c2¶1",
+      "order": 5,
+      "summary": "本节由 Tauc 图估算带隙：掺杂样品 2.85 eV，未掺杂样品 3.15 eV，掺杂后带隙变窄。该结果构成讨论节「掺杂窄化带隙因此主导活性」机制推断的物理依据。",
+      "key_elements": ["result", "comparison"],
+      "figures_tables": ["Fig. 2"],
+      "key_figures": [{"value": "2.85 eV vs 3.15 eV", "condition": "掺杂 vs 未掺杂"}],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S3.2",
+      "title": "3.2 Photocatalytic activity",
+      "title_translated": "3.2 光催化活性",
+      "anchor": "p7c1¶2",
+      "order": 6,
+      "summary": "本节报告降解实验条件与结果：50 mg 催化剂、100 mL 10 mg/L MB、暗处搅拌 30 min、lambda > 420 nm、25 °C 条件下，掺杂样品 60 min 内降解 92%，未掺杂仅 21%；初始浓度由 10 升至 50 mg/L 时表观速率常数由 0.021 降至 0.004 min-1。这是全文的核心结果节。",
+      "key_elements": ["method", "result", "comparison"],
+      "figures_tables": ["Fig. 3", "Table 1"],
+      "key_figures": [
+        {"value": "92% vs 21%", "condition": "60 min, lambda > 420 nm, 25 °C"},
+        {"value": "0.021 → 0.004 min-1", "condition": "10 → 50 mg/L"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S4",
+      "title": "4. Discussion",
+      "title_translated": "4. 讨论",
+      "anchor": "p8c1¶1",
+      "order": 7,
+      "summary": "本节基于 S3.1 的带隙结果提出解释：掺杂（而非比表面积）主导活性；同时作者自述局限——未考察长期循环稳定性，建议后续覆盖更宽 pH 范围。该节同时承载机制推断与局限声明。",
+      "key_elements": ["interpretation", "limitation"],
+      "figures_tables": [],
+      "confidence": "high"
+    },
+    {
+      "section_id": "S5",
+      "title": "5. Conclusions",
+      "title_translated": "5. 结论",
+      "anchor": "p9¶1",
+      "order": 8,
+      "summary": "结论重申核心命题：N 掺杂窄化 TiO2 带隙并显著增强可见光下的 MB 降解。该结论未超出 S3 已报告的数据范围。",
+      "key_elements": ["conclusion"],
+      "figures_tables": [],
+      "confidence": "high"
+    }
+  ],
+  "knowledge_items": [
+    {
+      "id": "K0001",
+      "claim": "N 掺杂 TiO2 由溶胶-凝胶法合成，尿素为氮源；未掺杂对照为商业 P25",
+      "kind": "method",
+      "section_id": "S2.1",
+      "anchor": "p3c1¶1",
+      "evidence": {"quote": "N-doped TiO2 was synthesized by a sol-gel route with urea as the nitrogen source. Commercial P25 was used as the undoped reference.", "figure_or_table": "-"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": [],
+      "tags": ["synthesis", "doping"]
+    },
+    {
+      "id": "K0002",
+      "claim": "粉末 XRD 采集使用 Cu K-alpha 源；UV-Vis 漫反射光谱记录范围 200–800 nm",
+      "kind": "method",
+      "section_id": "S2.2",
+      "anchor": "p3c2¶1",
+      "evidence": {"quote": "Powder XRD patterns were collected on a Cu K-alpha source. UV-Vis diffuse reflectance spectra were recorded from 200 to 800 nm.", "figure_or_table": "Fig. 1"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": ["XRD: Cu K-alpha", "UV-Vis: 200–800 nm"],
+      "tags": ["characterization"]
+    },
+    {
+      "id": "K0003",
+      "claim": "掺杂样品带隙 2.85 eV，未掺杂样品 3.15 eV，掺杂后带隙变窄",
+      "kind": "finding",
+      "section_id": "S3.1",
+      "anchor": "p6c2¶1",
+      "evidence": {"quote": "The estimated band gap of the doped sample, 2.85 eV, is narrower than that of the undoped sample (3.15 eV).", "figure_or_table": "Fig. 2"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": ["Tauc plot 估算"],
+      "tags": ["bandgap", "doping"]
+    },
+    {
+      "id": "K0004",
+      "claim": "降解实验条件为 50 mg 催化剂、100 mL 10 mg/L MB、暗处搅拌 30 min、lambda > 420 nm、25 °C",
+      "kind": "method",
+      "section_id": "S3.2",
+      "anchor": "p7c1¶2",
+      "evidence": {"quote": "In a typical run, 50 mg of catalyst was dispersed in 100 mL of a 10 mg/L MB solution and stirred in the dark for 30 min.", "figure_or_table": "-"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": ["50 mg", "100 mL", "10 mg/L", "dark 30 min", "lambda > 420 nm", "25 °C"],
+      "tags": ["experiment", "conditions"]
+    },
+    {
+      "id": "K0005",
+      "claim": "在 lambda > 420 nm、25 °C 下 60 min，掺杂样品降解 92% 的 MB，未掺杂样品仅 21%",
+      "kind": "finding",
+      "section_id": "S3.2",
+      "anchor": "p7c1¶2",
+      "evidence": {"quote": "Under lambda > 420 nm at 25 °C, the doped sample reached 92% degradation whereas the undoped sample reached only 21%.", "figure_or_table": "Fig. 3"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": ["lambda > 420 nm", "25 °C", "60 min", "50 mg catalyst", "10 mg/L MB"],
+      "tags": ["activity", "doping"]
+    },
+    {
+      "id": "K0006",
+      "claim": "初始染料浓度由 10 升至 50 mg/L 时，表观速率常数由 0.021 降至 0.004 min-1",
+      "kind": "finding",
+      "section_id": "S3.2",
+      "anchor": "p7c1¶2",
+      "evidence": {"quote": "As the initial dye concentration was raised from 10 to 50 mg/L, the apparent rate constant decreased from 0.021 to 0.004 min-1.", "figure_or_table": "Table 1"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": ["10 → 50 mg/L", "min-1"],
+      "tags": ["kinetics", "concentration"]
+    },
+    {
+      "id": "K0007",
+      "claim": "作者将活性提升归因于掺杂（而非比表面积），依据是掺杂后带隙变窄",
+      "kind": "finding",
+      "section_id": "S4",
+      "anchor": "p8c1¶1",
+      "evidence": {"quote": "This suggests that doping, rather than surface area, dominates the activity.", "figure_or_table": "-"},
+      "verifiable": "human",
+      "confidence": "medium",
+      "conditions": [],
+      "tags": ["mechanism", "attribution"]
+    },
+    {
+      "id": "K0008",
+      "claim": "作者自述局限：未考察长期循环稳定性，建议后续覆盖更宽 pH 范围",
+      "kind": "limitation",
+      "section_id": "S4",
+      "anchor": "p8c1¶1",
+      "evidence": {"quote": "A limitation of this study is that long-term cycling stability was not examined; future work should also cover a wider pH range.", "figure_or_table": "-"},
+      "verifiable": "machine",
+      "confidence": "high",
+      "conditions": [],
+      "tags": ["limitation"]
+    },
+    {
+      "id": "K0009",
+      "claim": "结论重申 N 掺杂窄化 TiO2 带隙并增强可见光 MB 降解，但未报告新的实验数据",
+      "kind": "finding",
+      "section_id": "S5",
+      "anchor": "p9¶1",
+      "evidence": {"quote": "N doping narrows the band gap of TiO2 and substantially enhances visible-light MB degradation.", "figure_or_table": "-"},
+      "verifiable": "machine",
+      "confidence": "medium",
+      "conditions": [],
+      "tags": ["conclusion"]
+    }
+  ],
+  "verification_split": {
+    "machine": [
+      {"ref": "K0001", "check": "method_name", "how": "对照 p3c1¶1 原文 'sol-gel route with urea'"},
+      {"ref": "K0002", "check": "conditions", "how": "对照 p3c2¶1 原文 'Cu K-alpha source' 与 '200 to 800 nm'"},
+      {"ref": "K0003", "check": "numbers", "how": "对照 p6c2¶1 原文 '2.85 eV' 与 '3.15 eV'"},
+      {"ref": "K0004", "check": "conditions", "how": "对照 p7c1¶2 原文 '50 mg'、'100 mL'、'10 mg/L'、'30 min'"},
+      {"ref": "K0005", "check": "numbers", "how": "对照 p7c1¶2 原文 'reached 92% degradation' 与 'only 21%'"},
+      {"ref": "K0006", "check": "numbers", "how": "对照 p7c1¶2 原文 '0.021 to 0.004 min-1' 与 '10 to 50 mg/L'"},
+      {"ref": "K0008", "check": "quote_presence", "how": "对照 p8c1¶1 原文 limitation 句逐字存在"},
+      {"ref": "K0009", "check": "quote_presence", "how": "对照 p9¶1 原文结论句逐字存在"}
+    ],
+    "human": [
+      {"ref": "K0007", "check": "causal_attribution",
+       "why": "作者仅由带隙变窄推断'掺杂而非比表面积'主导活性，未设掺杂量梯度或比表面积对照实验，数据不足以判定因果"},
+      {"ref": "card.main_findings[0]", "check": "novelty_claim",
+       "why": "论文未将'92% vs 21%'与既有文献数值比较，其新颖性声称需跨文献核对条件可比性"},
+      {"ref": "card.contribution", "check": "value_judgment",
+       "why": "'主导活性'为作者的解释性判断，需领域知识确认其机制合理性"}
+    ],
+    "unverified": [
+      {"ref": "card.paper_card.keywords", "reason": "材料片段未提供关键词行，keywords 置空不臆造"},
+      {"ref": "card.year", "reason": "材料片段未含出版年份与期刊信息，置 null"}
+    ]
+  },
+  "coverage": {
+    "sections_total": 8,
+    "sections_summarized": 8,
+    "missing_sections": [],
+    "pages_read": "p1–p9",
+    "notes": "未计入致谢与参考文献（材料片段未提供）。原文含 3 图 1 表，图内数据未逐点读取，仅按标题与正文数值记录。"
+  },
+  "uncertainties": [
+    {
+      "location": "p3c1¶1",
+      "issue": "仅掺杂/未掺杂两组样品，未说明掺杂量，也未报告比表面积数据，无法独立验证'比表面积非主导因素'",
+      "handling": "作为 inferred 局限写入 paper_card.limitations，并在 K0007 标 verifiable=human",
+      "needs_human": true
+    },
+    {
+      "location": "K0009",
+      "issue": "结论句与摘要措辞高度一致，可能为摘要复述而非独立论证；材料片段无法区分",
+      "handling": "claim 明确写'重申'且'未报告新数据'，confidence 降为 medium",
+      "needs_human": false
+    },
+    {
+      "location": "p1c1¶2",
+      "issue": "摘要称'This suggests that doping...'，正文对应句在 S4；摘要先于正文给出解释性判断",
+      "handling": "同一判断在 S0 与 S4 各记一次，K0007 锚定正文 S4，摘要条目仅入 section_summaries",
+      "needs_human": false
+    }
+  ]
+}
